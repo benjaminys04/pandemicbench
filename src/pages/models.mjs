@@ -188,9 +188,11 @@ export function modelPage(m) {
         </div>
 
         <div class="card" style="margin-top:16px">
-          <h3 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)">Cite this report</h3>
-          <div class="bib-wrap" style="margin-top:10px">
+          <div class="bib-head">
+            <h3 style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:0">Cite this report</h3>
             <button class="btn sm" data-copy="#bib">Copy</button>
+          </div>
+          <div class="bib-wrap" style="margin-top:10px">
             <div class="bib" id="bib">@misc{pandemicbench_${m.slug.replace(/-/g, '_')},
   title  = {PandemicBench: ${m.display}},
   author = {${CREATOR.name}},

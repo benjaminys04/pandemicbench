@@ -191,7 +191,7 @@ a.hl:hover { border-color: var(--green-line); background: #0c120c; }
 @media (max-width: 520px) { .highlights { grid-template-columns: minmax(0, 1fr); } .hl { min-height: 0; } }
 
 /* ---------- chart cards ---------- */
-.chart { position: relative; }
+.chart { position: relative; margin: 0; }  /* figure has UA side margins */
 .chart-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; }
 .chart-title { font: 500 15px/1.35 var(--mono); color: var(--text); margin: 0; }
 .chart-sub { font-size: 12px; color: var(--dim); margin: 4px 0 0; max-width: 52em; line-height: 1.6; }
@@ -423,9 +423,9 @@ a.card:hover { border-color: var(--green-line); background: #0c110c; }
 .doc { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; }
 .prose { min-width: 0; }
 @media (max-width: 900px) { .doc { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
-.bib { position: relative; font: 400 12px/1.7 var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; color: var(--text-2); white-space: pre; overflow-x: auto; }
+.bib { position: relative; font: 400 12px/1.7 var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; color: var(--text-2); white-space: pre-wrap; overflow-wrap: anywhere; }
 .bib-wrap { position: relative; }
-.bib-wrap .btn { position: absolute; top: 10px; right: 10px; }
+.bib-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 /* ---------- model report ---------- */
 .report-head { padding: 44px 0 26px; }
