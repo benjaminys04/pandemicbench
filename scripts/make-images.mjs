@@ -57,9 +57,9 @@ h1 em{font-style:normal;color:#00ff00}
 svg{filter:drop-shadow(0 0 16px rgba(0,255,0,.45))}
 </style></head><body><div class="grid"></div><div class="pad">
 <div class="top">${markSvg('#00ff00', 38)}<span class="wm">PandemicBench<i>.com</i></span><span class="pill">SATIRE</span></div>
-<h1>Which AI model has accidentally caused the <em>most pandemics</em>?</h1>
-<div class="big"><span class="n">0</span><span class="k">confirmed pandemics<b>${MODELS.length} frontier models · ${TOTALS.episodes.toLocaleString('en-US')} episodes · every score identical</b></span></div>
-<div class="foot"><span>Higher is… <b>you decide</b></span><span>by <b>Benjamin Shi</b> · @benjaminys04</span></div>
+<h1>Give a frontier AI model a chore. Watch it cause <em>zero pandemics</em>.</h1>
+<div class="big"><span class="n">0</span><span class="k">countries reached<b>${MODELS.length} models · 6 scenarios · the map has never had anything on it</b></span></div>
+<div class="foot"><span>A simulator that does <b>nothing</b></span><span>by <b>Benjamin Shi</b> · @benjaminys04</span></div>
 </div></body></html>`;
 
 const iconHtml = (size, pad) =>

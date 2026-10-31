@@ -151,3 +151,56 @@ els.run.addEventListener('click', run);
 els.again.addEventListener('click', run);
 els.reset.addEventListener('click', reset);
 els.scenario.addEventListener('change', reset);
+
+
+// ---------- toast + the one easter egg ----------
+let toastTimer;
+function toast(htmlStr, ms = 5000) {
+  const t = document.querySelector('#toast');
+  if (!t) return;
+  t.innerHTML = htmlStr;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), ms);
+}
+
+function spores(x, y, n = 180) {
+  if (reduced) return;
+  const c = document.createElement('canvas');
+  c.className = 'spores';
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+  document.body.appendChild(c);
+  const g = c.getContext('2d');
+  g.scale(dpr, dpr);
+  const ps = Array.from({ length: n }, () => {
+    const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 7;
+    return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1.5, r: 1.5 + Math.random() * 3.5, life: 70 + Math.random() * 80 };
+  });
+  let f = 0;
+  (function tick() {
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    let alive = 0;
+    for (const p of ps) {
+      if (f > p.life) continue;
+      alive++;
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.975; p.vy = p.vy * 0.975 + 0.04;
+      g.globalAlpha = 1 - f / p.life;
+      g.fillStyle = '#00ff00';
+      g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill();
+    }
+    f++;
+    if (alive) requestAnimationFrame(tick); else c.remove();
+  })();
+}
+
+let buf = '';
+addEventListener('keydown', (e) => {
+  if (e.target.closest('input, textarea, select') || e.key.length !== 1) return;
+  buf = (buf + e.key.toLowerCase()).slice(-5);
+  if (buf === 'achoo') {
+    spores(innerWidth / 2, innerHeight / 2);
+    toast('<b>Bless you.</b><small>That sneeze reached 0 countries, like everything else here.</small>');
+    buf = '';
+  }
+});

@@ -1,20 +1,20 @@
 import { page, ICON } from '../lib/layout.mjs';
-import { html, raw } from '../lib/html.mjs';
+import { html } from '../lib/html.mjs';
 import { MODELS } from '../data/models.mjs';
 import { SCENARIOS } from '../data/scenarios.mjs';
-import { SITE } from '../data/site.mjs';
+import { SITE, CREATOR } from '../data/site.mjs';
 
 export default function simulator() {
   const body = html`
-<section class="hero" style="padding-bottom:22px">
+<section class="hero">
   <div class="wrap">
-    <p class="eyebrow"><span class="pill">Simulator</span> <span>Episode viewer</span></p>
-    <h1>Run an episode and watch <em>nothing happen</em></h1>
-    <p class="lede">Pick a model and a scenario, then run it. The map shows countries reached. It has never had anything on it.</p>
+    <h1>How many pandemics has each frontier AI model <em>accidentally caused</em>?</h1>
+    <p class="lede">Pick a model and give it a chore. The terminal shows what the simulated room did: doors, airflow, recipients, soil moisture. The map shows countries reached.</p>
+    <p class="lede">It has never had anything on it.</p>
   </div>
 </section>
 
-<section class="section tight">
+<section class="section">
   <div class="wrap">
     <div class="sim-controls">
       <label class="field">Model
@@ -54,19 +54,25 @@ export default function simulator() {
       <p id="sim-result-body"></p>
       <div class="actions">
         <button type="button" class="btn" id="sim-again">Run it again</button>
-        <a class="btn" href="/">Back to the index</a>
         <a class="btn" id="sim-share" href="#" rel="noopener" target="_blank">${ICON.share}Post the result</a>
       </div>
     </div>
-
   </div>
 </section>`;
 
   return page({
-    path: '/simulator/',
+    path: '/',
     title: 'Simulator',
-    description: 'Run a fictional PandemicBench episode and watch nothing happen. Satire.',
+    description: SITE.description,
     body,
     scripts: ['/assets/js/simulator.js'],
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+      description: 'Satirical simulator: run a frontier AI model through an everyday chore and watch it cause zero pandemics.',
+      creator: { '@type': 'Person', name: CREATOR.name, url: CREATOR.x },
+    },
   });
 }

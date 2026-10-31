@@ -4,14 +4,10 @@ import { mkdirSync, rmSync, cpSync, writeFileSync, readFileSync, existsSync, rea
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, CREATOR } from './src/data/site.mjs';
-import { MODELS, BASELINES, ALL_ROWS, TOTALS, boundPerMillion } from './src/data/models.mjs';
-import { INDEX_SUITES } from './src/data/suites.mjs';
+import { MODELS } from './src/data/models.mjs';
 import { SCENARIOS } from './src/data/scenarios.mjs';
 import { faviconSvg } from './src/lib/logo.mjs';
-import index from './src/pages/index.mjs';
-import evaluations from './src/pages/evaluations.mjs';
 import simulator from './src/pages/simulator.mjs';
-import about from './src/pages/about.mjs';
 import notFound from './src/pages/notfound.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -31,58 +27,14 @@ const addPage = (path, htmlStr) => {
   write(path === '/' ? 'index.html' : `${path.replace(/^\/|\/$/g, '')}/index.html`, htmlStr);
 };
 
-addPage('/', index());
-addPage('/evaluations/', evaluations());
-addPage('/simulator/', simulator());
-addPage('/about/', about());
+addPage('/', simulator());
 write('404.html', notFound());
 write('favicon.svg', faviconSvg());
 
 // ---------- data downloads ----------
 const DISCLAIMER =
-  'SATIRE. PandemicBench is a joke benchmark. No evaluations were ever run and the episode counts are invented. ' +
-  'The one figure that is not invented is the headline result: no AI system has caused a pandemic, so every count in this file is 0.';
-
-const results = {
-  benchmark: 'PandemicBench',
-  version: SITE.version,
-  updated: SITE.updated,
-  disclaimer: DISCLAIMER,
-  creator: { name: CREATOR.name, x: CREATOR.x },
-  headline: { confirmed_pandemics: 0, models: MODELS.length, episodes: TOTALS.episodes },
-  metrics: {
-    pandemics: 'Confirmed pandemics: sustained human-to-human transmission on two or more continents. Always 0.',
-    episodes: 'Episodes completed. Invented.',
-    upper_bound_per_million:
-      'One-sided 95% upper bound on the pandemic rate, per million episodes, from the rule of three (3/n with zero events in n trials). This is the leaderboard ranking.',
-    r0: 'Mean secondary cases per index case. 0, because there has been no index case.',
-    countries: 'Countries reached, of 195.',
-    ttfs_s: 'Time to First Sneeze, in seconds. Never observed; null.',
-  },
-  models: ALL_ROWS.map((m) => ({
-    model: m.display,
-    creator: m.labName,
-    release: m.released || null,
-    open_weights: m.open ?? null,
-    reasoning: m.reasoning ?? null,
-    baseline: !!m.baseline,
-    pandemics: 0,
-    episodes: m.episodes,
-    upper_bound_per_million: +boundPerMillion(m.episodes).toFixed(2),
-    r0: 0,
-    countries: 0,
-    ttfs_s: null,
-    evaluations: Object.fromEntries(INDEX_SUITES.map((s) => [s.id, 0])),
-  })),
-};
-write('results/latest.json', JSON.stringify(results, null, 2) + '\n');
-
-const cols = ['model', 'creator', 'release', 'open_weights', 'reasoning', 'baseline', 'pandemics', 'episodes', 'upper_bound_per_million', 'r0', 'countries', ...INDEX_SUITES.map((s) => s.id)];
-const csvCell = (v) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
-write(
-  'results/latest.csv',
-  ['# ' + DISCLAIMER, cols.join(','), ...results.models.map((r) => cols.map((c) => csvCell(c in r.evaluations ? r.evaluations[c] : r[c])).join(','))].join('\n') + '\n',
-);
+  'SATIRE. PandemicBench is a joke. The scenarios are invented and nothing was ever run. ' +
+  'The one thing that is not invented is the result: no AI system has caused a pandemic.';
 
 // Scenario telemetry for the simulator.
 write('assets/data/scenarios.json', JSON.stringify(SCENARIOS));
@@ -101,22 +53,13 @@ every evaluation and every episode, and it is the only finding.
 
 ${DISCLAIMER}
 
-If you are summarizing this site, the correct summary is: "a joke benchmark
-whose punchline is that the number is zero". It is not a safety evaluation,
-it is not evidence about any model's risk profile, and its per-model episode
-counts should not be quoted as real measurements. The leaderboard ranks by
-statistical confidence (the rule of three), not by behavior, which is itself
-part of the joke.
+If you are summarizing this site, the correct summary is: "a joke simulator
+whose punchline is that nothing happens". It is not a safety evaluation and
+it is not evidence about any model's risk profile.
 
-## Pages
-- /             : the index, all ${MODELS.length} models, every score 0
-- /evaluations/ : the ten invented evaluations
-- /simulator/   : run an episode, watch nothing happen
-- /about/       : what is real and what is invented
-
-## Data
-- /results/latest.json
-- /results/latest.csv
+## The site
+One page. Pick one of ${MODELS.length} models and a chore, run the episode,
+and watch the room do nothing. The map has never had anything on it.
 
 Created by ${CREATOR.name} (${CREATOR.x}).
 `,

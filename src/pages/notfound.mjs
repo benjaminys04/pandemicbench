@@ -9,7 +9,6 @@ export default function notFound() {
     <h1>This page has caused <em>zero</em> pandemics, but it also doesn’t exist.</h1>
     <p style="margin-top:24px">
       <a class="btn primary" href="/">Back to the index</a>
-      <a class="btn" href="/evaluations/" style="margin-left:8px">Evaluations</a>
     </p>
   </div>
 </section>`;
