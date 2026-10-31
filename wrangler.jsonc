@@ -2,10 +2,16 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pandemicbench",
   "compatibility_date": "2026-10-01",
-  // Static assets only: there is no Worker script. `not_found_handling`
+  // Static assets only; there is no Worker script. `not_found_handling`
   // serves the built 404.html for unknown paths.
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  // Custom domains also create the DNS records, which the wrangler OAuth
+  // token cannot do directly (it has zone:read, not DNS edit).
+  "routes": [
+    { "pattern": "pandemicbench.com", "custom_domain": true },
+    { "pattern": "www.pandemicbench.com", "custom_domain": true }
+  ]
 }
