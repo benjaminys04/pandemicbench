@@ -4,7 +4,6 @@ import { SITE, CREATOR } from '../data/site.mjs';
 
 export const ICON = {
   share: raw('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9.3 6.9L14.2 1h-1.2L8.8 6.1 5.4 1H1.5l5.1 7.4L1.5 15h1.2l4.5-5.2 3.6 5.2h3.9L9.3 6.9zm-1.6 1.9l-.5-.7-4.1-5.9h1.8l3.3 4.7.5.7 4.3 6.2h-1.8L7.7 8.8z"/></svg>'),
-  github: raw('<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .2a8 8 0 00-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 014 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 008 .2z"/></svg>'),
 };
 
 function header() {
@@ -24,7 +23,6 @@ function footer() {
     <div class="foot-top">
       <a class="brand" href="/" aria-label="PandemicBench">${raw(logoSvg({ size: 22, label: '' }))}<span class="wordmark">PandemicBench</span></a>
       <nav class="foot-links" aria-label="Footer">
-        <a href="${SITE.repo}" rel="noopener" target="_blank">${ICON.github}Source</a>
         <a href="${CREATOR.x}" rel="noopener" target="_blank">${ICON.share}@${CREATOR.handle}</a>
       </nav>
     </div>

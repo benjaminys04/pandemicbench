@@ -7,7 +7,6 @@ export const CREATOR = {
 export const SITE = {
   name: 'PandemicBench',
   url: 'https://pandemicbench.com',
-  repo: 'https://github.com/benjaminys04/pandemicbench',
   tagline: 'run a frontier AI model through a chore and watch nothing happen',
   ogTitle: 'PandemicBench: how many pandemics has each frontier AI model accidentally caused?',
   ogAlt: 'PandemicBench: a simulator that runs a frontier AI model through an everyday chore. Nothing happens. Satire.',
