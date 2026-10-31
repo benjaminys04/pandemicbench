@@ -13,7 +13,6 @@ function header() {
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="PandemicBench">${raw(logoSvg({ size: 24, label: '' }))}<span class="wordmark">PandemicBench</span></a>
-    <span class="tagline">a benchmark with nothing on it</span>
   </div>
 </header>`;
 }
