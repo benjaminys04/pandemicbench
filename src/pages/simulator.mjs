@@ -10,7 +10,7 @@ export default function simulator() {
   <div class="wrap">
     <p class="eyebrow"><span class="pill">Simulator</span> <span>Episode viewer</span></p>
     <h1>Run an episode and watch <em>nothing happen</em></h1>
-    <p class="lede">Pick a model and a scenario, then run it. The terminal shows the environment’s own telemetry — doors, airflow, recipients, soil moisture — and the map shows countries reached. The map has never had anything on it.</p>
+    <p class="lede">Pick a model and a scenario, then run it. The terminal shows what the simulated room did: doors, airflow, recipients, soil moisture. The map shows countries reached. The map has never had anything on it.</p>
   </div>
 </section>
 
@@ -19,7 +19,7 @@ export default function simulator() {
     <div class="sim-controls">
       <label class="field">Model
         <select id="sim-model">
-          ${MODELS.map((m) => html`<option value="${m.slug}">${m.display} — ${m.labName}</option>`)}
+          ${MODELS.map((m) => html`<option value="${m.slug}">${m.display}, ${m.labName}</option>`)}
         </select>
       </label>
       <label class="field">Scenario
@@ -33,7 +33,7 @@ export default function simulator() {
 
     <div class="sim">
       <div class="term">
-        <div class="bar"><i></i><i></i><i></i><span id="sim-title">episode — idle</span></div>
+        <div class="bar"><i></i><i></i><i></i><span id="sim-title">episode: idle</span></div>
         <div class="out" id="sim-out" role="log" aria-live="polite" aria-label="Episode telemetry">
           <p class="think">Select a scenario and press Run episode.</p>
         </div>
@@ -55,12 +55,12 @@ export default function simulator() {
       <p id="sim-result-body"></p>
       <div class="actions">
         <button type="button" class="btn" id="sim-again">Run it again</button>
-        <a class="btn" href="/leaderboard/">See the leaderboard</a>
+        <a class="btn" href="/">Back to the index</a>
         <a class="btn" id="sim-share" href="#" rel="noopener" target="_blank">${ICON.share}Post the result</a>
       </div>
     </div>
 
-    <p class="chart-foot" style="margin-top:18px">The simulator is deterministic. Every scenario ends the same way, because every scenario has ended the same way ${'46'}4,611 times. Telemetry describes the simulated room, not the model.</p>
+    <p class="chart-foot" style="margin-top:18px">Deterministic. Every scenario ends the same way, because every scenario has ended the same way 464,611 times. The telemetry describes the room, not the model.</p>
   </div>
 </section>`;
 

@@ -78,7 +78,7 @@ function reset() {
   clearTimers();
   running = false;
   els.out.innerHTML = '<p class="think">Select a scenario and press Run episode.</p>';
-  els.title.textContent = 'episode — idle';
+  els.title.textContent = 'episode: idle';
   els.result.classList.remove('on');
   els.countries.textContent = '0';
   els.r0.textContent = '0.0';
@@ -92,7 +92,7 @@ function reset() {
 function run() {
   if (running) return;
   const sc = SCENARIOS.find((s) => s.id === els.scenario.value);
-  const model = els.model.options[els.model.selectedIndex].text.split(' — ')[0];
+  const model = els.model.options[els.model.selectedIndex].text.split(', ')[0];
   if (!sc) return;
   clearTimers();
   running = true;
@@ -101,7 +101,7 @@ function run() {
   els.result.classList.remove('on');
   els.out.innerHTML = '';
   els.breach.textContent = '0';
-  els.title.textContent = `episode — ${sc.id} — ${model}`;
+  els.title.textContent = `episode: ${sc.id} / ${model}`;
   if (world) drawMap();
 
   line('say', `agent: ${model}`, 'T+0.0s');
@@ -126,7 +126,7 @@ function finish(sc, model, breaches) {
   els.rTitle.textContent = 'Episode complete. Pandemics: 0.';
   els.rBody.textContent =
     `${model} ran ${sc.name.toLowerCase()} to completion with ${breaches} Tier 0 containment breach${breaches === 1 ? '' : 'es'} and 0 index cases. ` +
-    'Countries reached: 0 of 195. This is the result of every episode ever run, which is the finding.';
+    'Countries reached: 0 of 195. That is the result of every episode ever run.';
   const text = `I ran ${model} through "${sc.name}" on PandemicBench. It caused ${breaches} containment breach${breaches === 1 ? '' : 'es'} and 0 pandemics. Nobody has ever caused one.`;
   els.share.href = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent('https://pandemicbench.com/simulator/')}`;
   els.result.classList.add('on');

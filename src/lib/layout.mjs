@@ -1,7 +1,6 @@
 import { html, raw, esc } from './html.mjs';
 import { logoSvg } from './logo.mjs';
 import { SITE, CREATOR } from '../data/site.mjs';
-import { SUITES } from '../data/suites.mjs';
 import { TICKER } from '../data/changelog.mjs';
 
 export const ICON = {
@@ -15,11 +14,9 @@ export const ICON = {
 };
 
 const NAV = [
-  ['/leaderboard/', 'Leaderboard'],
-  ['/models/', 'Incident reports'],
+  ['/', 'Index'],
   ['/evaluations/', 'Evaluations'],
   ['/simulator/', 'Simulator'],
-  ['/methodology/', 'Methodology'],
   ['/about/', 'About'],
 ];
 
@@ -51,49 +48,25 @@ function header(path) {
 }
 
 function footer() {
-  const groups = [...new Set(SUITES.filter((s) => s.inIndex).map((s) => s.group))];
   return html`
-<section class="cta" aria-label="Simulator">
-  <div class="wrap">
-    <div>
-      <h2>Cause your own <span class="green">(fictional)</span> pandemic.</h2>
-      <p>Pick a model, give it a chore, and watch the outbreak in the simulator.</p>
-    </div>
-    <div class="actions"><a class="btn primary" href="/simulator/">Open the simulator</a><a class="btn" href="/leaderboard/">Full leaderboard</a></div>
-  </div>
-</section>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="/" aria-label="PandemicBench home">${raw(logoSvg({ size: 22, label: '' }))}<span class="wordmark">PandemicBench</span></a>
-        ${groups.map((g) => html`
-        <div class="group">${g}</div>
-        <ul>${SUITES.filter((s) => s.inIndex && s.group === g).map((s) => html`<li><a href="/evaluations/#${s.id}">${s.name}</a><span class="sep">·</span><a class="sub" href="${SITE.repo}">GitHub</a><span class="sep">·</span><a class="sub" href="/methodology/#scoring">Method</a></li>`)}</ul>`)}
-      </div>
-      <div>
-        <h3 class="foot-h">Contribute</h3>
-        <p>Open a pull request with results (wear gloves), or DM <a href="${CREATOR.x}" rel="noopener" target="_blank">@${CREATOR.handle}</a> to have your model quarantined.</p>
-        <h3 class="foot-h" style="margin-top:22px">Data</h3>
-        <ul>
-          <li><a href="/results/latest.json">results/latest.json</a></li>
-          <li><a href="/results/latest.csv">results/latest.csv</a></li>
-          <li><a href="/llms.txt">llms.txt</a> <span class="dim">(for visiting models)</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="foot-h">Colophon</h3>
-        <p>Newsreader &amp; JetBrains Mono. Numbers from <code>/results</code>. Format lovingly borrowed from the benchmark sites we refresh every morning. Built in a BSL-1 facility (a laptop).</p>
-        <h3 class="foot-h" style="margin-top:22px">Created by</h3>
-        <div class="made-by">
-          <p style="margin:0"><a href="${CREATOR.x}" rel="noopener" target="_blank">${CREATOR.name}</a><br><a class="x-link dim" href="${CREATOR.x}" rel="noopener" target="_blank">${ICON.share}@${CREATOR.handle}</a></p>
-        </div>
-        <p style="margin-top:12px"><a class="x-link" href="${SITE.repo}" rel="noopener" target="_blank">${ICON.github}Source on GitHub</a></p>
-      </div>
+    <div class="foot-top">
+      <a class="brand" href="/" aria-label="PandemicBench home">${raw(logoSvg({ size: 22, label: '' }))}<span class="wordmark">PandemicBench</span></a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/">Index</a>
+        <a href="/evaluations/">Evaluations</a>
+        <a href="/simulator/">Simulator</a>
+        <a href="/about/">About</a>
+        <a href="/results/latest.json">JSON</a>
+        <a href="/results/latest.csv">CSV</a>
+        <a href="${SITE.repo}" rel="noopener" target="_blank">${ICON.github}Source</a>
+        <a href="${CREATOR.x}" rel="noopener" target="_blank">${ICON.share}@${CREATOR.handle}</a>
+      </nav>
     </div>
     <div class="legal">
       <p><strong>PandemicBench is satire.</strong> The ten evaluations and every episode count are invented; no evaluation was ever run and no pathogen exists. The one figure that is not invented is the result: no AI system has caused a pandemic, so every count on this site is zero. Model names, creators and release dates are public fact, and nothing here quotes, paraphrases or attributes any statement to a model or a lab. Not affiliated with or endorsed by any AI lab, Artificial Analysis, the WHO or the CDC.</p>
-      <p class="nowrap">© ${SITE.year} ${CREATOR.name}</p>
+      <p class="nowrap">Built by <a href="${CREATOR.x}" rel="noopener" target="_blank">${CREATOR.name}</a> · © ${SITE.year}</p>
     </div>
   </div>
 </footer>

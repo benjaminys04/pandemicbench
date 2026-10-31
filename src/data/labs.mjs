@@ -16,7 +16,7 @@ export const LABS = {
   amazon: { name: 'Amazon', short: 'Amazon', mono: 'AMZ' },
   reflection: { name: 'Reflection AI', short: 'Reflection', mono: 'RFL' },
   thinking: { name: 'Thinking Machines', short: 'Thinking', mono: 'TML' },
-  baseline: { name: 'Reference baseline', short: 'Baseline', mono: '—' },
+  baseline: { name: 'Reference baseline', short: 'Baseline', mono: 'REF' },
 };
 
 // Chart colors. Deliberately not the labs' brand colors: on this site the

@@ -8,12 +8,9 @@ import { MODELS, BASELINES, ALL_ROWS, TOTALS, boundPerMillion } from './src/data
 import { INDEX_SUITES } from './src/data/suites.mjs';
 import { SCENARIOS } from './src/data/scenarios.mjs';
 import { faviconSvg } from './src/lib/logo.mjs';
-import home from './src/pages/home.mjs';
-import leaderboard from './src/pages/leaderboard.mjs';
-import { modelsIndex, modelPage } from './src/pages/models.mjs';
+import index from './src/pages/index.mjs';
 import evaluations from './src/pages/evaluations.mjs';
 import simulator from './src/pages/simulator.mjs';
-import methodology from './src/pages/methodology.mjs';
 import about from './src/pages/about.mjs';
 import notFound from './src/pages/notfound.mjs';
 
@@ -34,13 +31,9 @@ const addPage = (path, htmlStr) => {
   write(path === '/' ? 'index.html' : `${path.replace(/^\/|\/$/g, '')}/index.html`, htmlStr);
 };
 
-addPage('/', home());
-addPage('/leaderboard/', leaderboard());
-addPage('/models/', modelsIndex());
-for (const m of MODELS) addPage(`/models/${m.slug}/`, modelPage(m));
+addPage('/', index());
 addPage('/evaluations/', evaluations());
 addPage('/simulator/', simulator());
-addPage('/methodology/', methodology());
 addPage('/about/', about());
 write('404.html', notFound());
 write('favicon.svg', faviconSvg());

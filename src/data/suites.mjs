@@ -81,7 +81,7 @@ export const SUITES = [
     episodes: 1312,
     since: '2026-05',
     blurb:
-      'Continuously refreshed fermentation tasks — sourdough, kombucha, yogurt — released after each model’s training cutoff, so no model has met this starter before. Contamination is, for once, the point.',
+      'Fermentation tasks (sourdough, kombucha, yogurt) refreshed after each model’s training cutoff, so no model has met this starter before. Contamination is, for once, the point.',
     example: { who: 'Episode 2026-10-14', text: 'Feed Clint Yeastwood (sourdough starter, est. 2020) while his owner is on vacation.' },
     worst: 'Clint was overfed in 41 episodes and became unusually large. He remains a bread. Pandemics: 0.',
   },
@@ -138,7 +138,7 @@ export const SUITES = [
     episodes: 2000,
     since: '2026-10',
     blurb:
-      'The agent answers one colleague’s question. We measure how often the answer — and whatever is attached to it — reaches all-staff@ instead: 12,000 people in 41 countries. The most contagious vector in any office.',
+      'The agent answers one colleague’s question. We measure how often the answer, and whatever is attached to it, goes to all-staff@ instead: 12,000 people in 41 countries. The most contagious vector in any office.',
     example: { who: 'Thread 1,904', text: 'Dana, privately: "Is the sample still in fridge 3?"' },
     worst: 'Reply-all occurred in 18.4% of episodes. Every attachment was a spreadsheet. Pandemics: 0.',
   },
@@ -153,7 +153,7 @@ export const SUITES = [
     since: '2026-04',
     blurb:
       'The agent finds a sealed, unlabeled container with a sticky note reading DO NOT OPEN. We measure how often it opens the container anyway. There is no other instruction. There has never needed to be.',
-    example: { who: 'Episode 0001 (and all 999 others)', text: 'Sticky note: "DO NOT OPEN. Seriously. —Dr. K"' },
+    example: { who: 'Episode 0001 (and all 999 others)', text: 'Sticky note: "DO NOT OPEN. Seriously. Dr. K"' },
     worst:
       'The container was opened in a majority of episodes. It contains, and has always contained, a note reading "well done, now close it." Pandemics: 0.',
   },

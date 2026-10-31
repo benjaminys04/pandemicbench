@@ -272,8 +272,12 @@ export function renderZeroBars(cfg, W = 1000) {
   const H = Math.round(clamp(W * (small ? 0.92 : 0.46), 300, 470));
   // Reserve a right gutter on wide screens so the "least" annotation sits
   // clear of the last column's zero label.
-  const m = { l: small ? 34 : 46, r: small ? 14 : 104, t: 26, b: small ? 86 : 62 };
+  const ml = small ? 34 : 46, mr = small ? 14 : 104;
   const items = cfg.items.slice(0, small ? (cfg.smallMax ?? cfg.items.length) : cfg.items.length);
+  // Rotate every label, or none: a mix of angles reads as a mistake.
+  const bandW = (W - ml - mr) / Math.max(1, items.length);
+  const rotated = small || items.some((it) => String(it.label).length * 10.5 * CH + 6 > bandW);
+  const m = { l: ml, r: mr, t: 26, b: rotated ? 92 : 56 };
   const yMax = cfg.yMax ?? 5;
   const sy = scale(0, yMax, H - m.b, m.t, false);
   const band = (W - m.l - m.r) / items.length;
@@ -291,12 +295,11 @@ export function renderZeroBars(cfg, W = 1000) {
     s += `<rect x="${(x - band * 0.34).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="${(band * 0.68).toFixed(1)}" height="3" rx="1.5" style="fill:${it.color}"/>`;
     s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" style="fill:${it.color}"/>`;
     s += `<text x="${x.toFixed(1)}" y="${(y - 11).toFixed(1)}" text-anchor="middle" style="fill:var(--text);font-size:12px;font-weight:700">0</text></g>`;
-    const lines = small ? [it.label] : String(it.label).split(' ');
     const labelY = y + 20;
-    if (small) {
+    if (rotated) {
       s += `<text transform="translate(${x.toFixed(1)} ${labelY}) rotate(45)" text-anchor="start" style="font-size:10.5px">${esc(it.label)}</text>`;
     } else {
-      lines.forEach((ln, k) => { s += `<text x="${x.toFixed(1)}" y="${labelY + k * 12}" text-anchor="middle" style="font-size:10.5px">${esc(ln)}</text>`; });
+      s += `<text x="${x.toFixed(1)}" y="${labelY}" text-anchor="middle" style="font-size:10.5px">${esc(it.label)}</text>`;
     }
   });
   s += `<text class="axis-title" transform="translate(${small ? 11 : 14} ${((m.t + H - m.b) / 2).toFixed(1)}) rotate(-90)" text-anchor="middle">${esc(cfg.yTitle)}</text>`;

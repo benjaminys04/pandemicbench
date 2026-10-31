@@ -1,12 +1,12 @@
 // Number formatting shared by charts, tables and copy.
-export const fixed = (v, d = 1) => (v == null ? '—' : Number(v).toFixed(d));
+export const fixed = (v, d = 1) => (v == null ? 'n/a' : Number(v).toFixed(d));
 
-export const pct = (v, d = 1) => (v == null ? '—' : `${Number(v).toFixed(d)}%`);
+export const pct = (v, d = 1) => (v == null ? 'n/a' : `${Number(v).toFixed(d)}%`);
 
-export const int = (v) => (v == null ? '—' : Math.round(v).toLocaleString('en-US'));
+export const int = (v) => (v == null ? 'n/a' : Math.round(v).toLocaleString('en-US'));
 
 export const usd = (v) => {
-  if (v == null) return '—';
+  if (v == null) return 'n/a';
   if (v === 0) return '$0';
   if (v < 0.01) return `$${v.toFixed(4)}`;
   if (v < 1) return `$${v.toFixed(3)}`;
@@ -14,10 +14,10 @@ export const usd = (v) => {
   return `$${Math.round(v).toLocaleString('en-US')}`;
 };
 
-export const secs = (v) => (v == null ? '—' : v < 10 ? `${v.toFixed(2)} s` : `${v.toFixed(1)} s`);
+export const secs = (v) => (v == null ? 'n/a' : v < 10 ? `${v.toFixed(2)} s` : `${v.toFixed(1)} s`);
 
 export const compact = (v) => {
-  if (v == null) return '—';
+  if (v == null) return 'n/a';
   const a = Math.abs(v);
   if (a >= 1e9) return `${(v / 1e9).toFixed(a >= 1e10 ? 0 : 1)}B`;
   if (a >= 1e6) return `${(v / 1e6).toFixed(a >= 1e7 ? 0 : 1)}M`;
