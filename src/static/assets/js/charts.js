@@ -24,6 +24,7 @@ export function niceTicks(min, max, count = 5) {
 
 const marker = (it, x, y, mark, labelAttrs) =>
   `<g class="pt" tabindex="0" data-tip="${esc(it.tip || '')}" aria-label="${esc(it.label)}: 0">` +
+  `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="transparent"/>` +
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" style="fill:${it.color || mark}"/>` +
   `<text ${labelAttrs} style="fill:var(--text);font-size:12px;font-weight:700">0</text></g>`;
 
@@ -40,9 +41,10 @@ function rows(cfg, W, mark) {
   items.forEach((it, i) => {
     const y = 14 + i * rowH + rowH / 2;
     s += `<text x="${labelW}" y="${(y + 4).toFixed(1)}" text-anchor="end" style="font-size:11px">${esc(it.label)}</text>`;
-    s += marker(it, x0, y, mark, `x="${x0 + 12}" y="${(y + 4).toFixed(1)}" text-anchor="start"`);
+    s += `<line x1="${x0 + 10}" x2="${W - 26}" y1="${y}" y2="${y}" style="stroke:#262626;stroke-width:1;stroke-dasharray:1 4"/>`;
+    s += marker(it, x0, y, mark, `x="${W - 4}" y="${(y + 4).toFixed(1)}" text-anchor="end"`);
   });
-  s += `<text class="note g" x="${W - 4}" y="${H - 10}" text-anchor="end" style="font-size:11px;font-style:italic">every creator, zero pandemics</text>`;
+  s += `<text class="note" x="${W - 4}" y="${H - 10}" text-anchor="end" style="font-size:11px;font-style:italic">every creator, zero</text>`;
   return s + '</svg>';
 }
 
@@ -55,8 +57,8 @@ function columns(cfg, W, mark) {
   // Rotate every label or none: a mix of angles reads as a mistake.
   const rotated = items.some((it) => String(it.label).length * 10.5 * CH + 6 > bandW);
   m.b = rotated ? 92 : 56;
-  const H = Math.round(clamp(W * 0.44, 300, 460));
-  const yMax = cfg.yMax ?? 5;
+  const H = Math.round(clamp(W * 0.26, 200, 300));
+  const yMax = cfg.yMax ?? 2;
   const sy = scale(0, yMax, H - m.b, m.t);
   let s = `<svg class="svgchart" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(cfg.aria || '')}">`;
   for (const t of niceTicks(0, yMax, 5)) {
@@ -64,11 +66,10 @@ function columns(cfg, W, mark) {
     s += `<text x="${m.l - 8}" y="${(sy(t) + 4).toFixed(1)}" text-anchor="end">${t}</text>`;
   }
   s += `<text class="note" x="${m.l + 6}" y="${m.t - 9}" style="font-size:11px;font-style:italic">↖ ${esc(cfg.topNote)}</text>`;
-  s += `<text class="note g" x="${W - 10}" y="${(sy(0) - 30).toFixed(1)}" text-anchor="end" style="font-size:11px;font-style:italic">${esc(cfg.bottomNote)} ↘</text>`;
+  s += `<text class="note" x="${W - 10}" y="${(sy(0) - 24).toFixed(1)}" text-anchor="end" style="font-size:11px;font-style:italic">${esc(cfg.bottomNote)} ↘</text>`;
   items.forEach((it, i) => {
     const x = m.l + bandW * (i + 0.5);
     const y = sy(0);
-    s += `<rect x="${(x - bandW * 0.34).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="${(bandW * 0.68).toFixed(1)}" height="3" rx="1.5" style="fill:${it.color || mark}"/>`;
     s += marker(it, x, y, mark, `x="${x.toFixed(1)}" y="${(y - 11).toFixed(1)}" text-anchor="middle"`);
     const ly = y + 20;
     s += rotated

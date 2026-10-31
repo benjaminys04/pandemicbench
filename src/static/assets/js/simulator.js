@@ -79,6 +79,7 @@ function reset() {
   clearTimers();
   running = false;
   els.out.innerHTML = '<p class="think">Select a scenario and press Run episode.</p>';
+  document.querySelector('.term').classList.remove('running');
   els.title.textContent = 'episode: idle';
   els.result.classList.remove('on');
   els.countries.textContent = '0';
@@ -100,6 +101,7 @@ function run() {
   els.run.textContent = 'Running…';
   els.result.classList.remove('on');
   els.out.innerHTML = '';
+  document.querySelector('.term').classList.add('running');
   els.breach.textContent = '0';
   els.title.textContent = `episode: ${sc.id} / ${model}`;
   if (world) drawMap();

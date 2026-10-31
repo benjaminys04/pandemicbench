@@ -97,7 +97,7 @@ export function page({ path, title, description, body, ogImage = '/og/default.pn
 <link rel="alternate" type="application/json" href="/results/latest.json">
 <link rel="alternate" type="text/csv" href="/results/latest.csv">
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${SITE.build}">
 <script>document.documentElement.classList.add('js')</script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}

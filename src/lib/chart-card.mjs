@@ -21,7 +21,6 @@ export function chartCard({ id, kind, cfg, title, sub, legend, foot, table, widt
   ${legend ? html`<div class="legend">${legend}</div>` : ''}
   <div class="viz" data-chart="${kind}" data-cfg="${cfgId}">${raw(RENDERERS[kind](cfg, width))}</div>
   ${table ? html`<div class="data-table">${table}</div>` : ''}
-  <div class="watermark"><b>pandemicbench.com</b> · satire</div>
   ${foot ? html`<p class="chart-foot">${foot}</p>` : ''}
   <script type="application/json" id="${cfgId}">${raw(JSON.stringify(cfg).replace(/</g, '\\u003c'))}</script>
 </figure>`;

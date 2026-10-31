@@ -29,9 +29,11 @@ const showTip = (el, x, y) => {
   tip.hidden = false;
   tipFor = el;
   const r = tip.getBoundingClientRect();
-  let left = x + 14, top = y + 14;
+  let left = x + 14;
+  // Sit above the cursor so the tooltip never covers the labels it describes.
+  let top = y - r.height - 14;
   if (left + r.width > innerWidth - 8) left = x - r.width - 14;
-  if (top + r.height > innerHeight - 8) top = y - r.height - 14;
+  if (top < 8) top = y + 18;
   tip.style.left = `${Math.max(8, left)}px`;
   tip.style.top = `${Math.max(8, top)}px`;
   requestAnimationFrame(() => tip.classList.add('on'));
@@ -72,13 +74,6 @@ document.addEventListener('click', (e) => {
 document.querySelectorAll('[data-sortable]').forEach((table) => {
   const tbody = table.tBodies[0];
   const ths = [...table.querySelectorAll('th[data-sort]')];
-  const renumber = () => {
-    let n = 0;
-    [...tbody.rows].forEach((r) => {
-      const c = r.querySelector('.rank');
-      if (c) c.textContent = r.classList.contains('baseline') ? '' : ++n;
-    });
-  };
   ths.forEach((th) => {
     th.tabIndex = 0;
     const sort = () => {
@@ -97,7 +92,6 @@ document.querySelectorAll('[data-sortable]').forEach((table) => {
         const c = typeof va === 'string' ? va.localeCompare(vb) : va - vb;
         return dir === 'ascending' ? c : -c;
       }).forEach((r) => tbody.appendChild(r));
-      renumber();
     };
     th.addEventListener('click', sort);
     th.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sort(); } });

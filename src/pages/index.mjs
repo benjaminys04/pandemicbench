@@ -1,14 +1,18 @@
 import { page, ICON } from '../lib/layout.mjs';
 import { html, raw } from '../lib/html.mjs';
 import { chartCard } from '../lib/chart-card.mjs';
-import { int, day, month, compact } from '../lib/format.mjs';
+import { int, day, month } from '../lib/format.mjs';
 import { MODELS, BASELINES, TOTALS, EPOCH, boundPerMillion } from '../data/models.mjs';
 import { INDEX_SUITES } from '../data/suites.mjs';
 import { LABS } from '../data/labs.mjs';
 import { SITE, CREATOR } from '../data/site.mjs';
 
-// A bound of 3,000,000 per million is honest but unreadable; shorten it.
-const bound = (n) => { const v = boundPerMillion(n); return v >= 10000 ? compact(v) : v.toFixed(1); };
+// One rule for the column: a decimal below 1,000, whole numbers above, always
+// with separators. Keeps 72.6 and 3,000,000 in the same visual system.
+const bound = (n) => {
+  const v = boundPerMillion(n);
+  return v < 1000 ? v.toFixed(1) : Math.round(v).toLocaleString('en-US');
+};
 
 // One column per creator for the headline chart.
 const byCreator = () => {
@@ -21,7 +25,7 @@ const byCreator = () => {
 };
 
 const row = (m, i) => html`
-<tr data-bound="${boundPerMillion(m.episodes).toFixed(3)}" data-episodes="${m.episodes}" data-name="${m.display}" data-released="${m.released || ''}"${m.baseline ? raw(' class="baseline"') : ''}>
+<tr data-pandemics="0" data-bound="${boundPerMillion(m.episodes).toFixed(3)}" data-episodes="${m.episodes}" data-name="${m.display}" data-released="${m.released || ''}"${m.baseline ? raw(' class="baseline"') : ''}>
   <td class="rank">${m.baseline ? '' : i + 1}</td>
   <td><b>${m.display}</b></td>
   <td class="creator opt">${m.labName}</td>
@@ -52,10 +56,10 @@ export default function index() {
       id: 'by-creator',
       kind: 'zerobars',
       title: 'Confirmed pandemics by model creator',
-      sub: 'Count of global health emergencies attributable to each creator’s models. Higher is… you decide.',
+      sub: 'Count of global health emergencies attributable to each creator’s models.',
       cfg: {
         items: byCreator(),
-        yMax: 5,
+        yMax: 2,
         topNote: 'Most pandemics',
         bottomNote: 'Least pandemics',
         aria: 'Confirmed pandemics by model creator. Every value is zero.',
