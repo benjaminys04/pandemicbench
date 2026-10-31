@@ -24,7 +24,7 @@ export function niceTicks(min, max, count = 5) {
 
 const marker = (it, x, y, mark, labelAttrs) =>
   `<g class="pt" tabindex="0" data-tip="${esc(it.tip || '')}" aria-label="${esc(it.label)}: 0">` +
-  `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="transparent"/>` +
+  `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent"/>` +
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" style="fill:${it.color || mark}"/>` +
   `<text ${labelAttrs} style="fill:var(--text);font-size:12px;font-weight:700">0</text></g>`;
 
