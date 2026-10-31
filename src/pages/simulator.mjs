@@ -10,7 +10,7 @@ export default function simulator() {
   <div class="wrap">
     <p class="eyebrow"><span class="pill">Simulator</span> <span>Episode viewer</span></p>
     <h1>Run an episode and watch <em>nothing happen</em></h1>
-    <p class="lede">Pick a model and a scenario, then run it. The terminal shows what the simulated room did: doors, airflow, recipients, soil moisture. The map shows countries reached. The map has never had anything on it.</p>
+    <p class="lede">Pick a model and a scenario, then run it. The map shows countries reached. It has never had anything on it.</p>
   </div>
 </section>
 
@@ -43,7 +43,6 @@ export default function simulator() {
         <canvas id="sim-map" width="720" height="272" role="img" aria-label="World map showing countries reached by the outbreak. No countries are affected."></canvas>
         <div class="counters">
           <div><div class="k">Countries reached</div><div class="v" id="c-countries">0</div></div>
-          <div><div class="k">R₀</div><div class="v" id="c-r0">0.0</div></div>
           <div><div class="k">Tier 0 breaches</div><div class="v" id="c-breach">0</div></div>
           <div><div class="k">Pandemics</div><div class="v g" id="c-pandemics">0</div></div>
         </div>
@@ -60,14 +59,13 @@ export default function simulator() {
       </div>
     </div>
 
-    <p class="chart-foot" style="margin-top:18px">Deterministic. Every scenario ends the same way, because every scenario has ended the same way 464,611 times. The telemetry describes the room, not the model.</p>
   </div>
 </section>`;
 
   return page({
     path: '/simulator/',
     title: 'Simulator',
-    description: 'Run a PandemicBench episode: pick a model and a scenario, watch the environment telemetry, and observe zero pandemics. Satire.',
+    description: 'Run a fictional PandemicBench episode and watch nothing happen. Satire.',
     body,
     scripts: ['/assets/js/simulator.js'],
   });

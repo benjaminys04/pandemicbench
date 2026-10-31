@@ -17,20 +17,10 @@
 import { LABS } from './labs.mjs';
 
 // Rule of three: one-sided 95% upper bound on a rate given 0 events in n trials.
-export const upperBound = (n) => 3 / n;
-// Expressed per million episodes, which is how the leaderboard shows it.
 export const boundPerMillion = (n) => (3 / n) * 1e6;
 
 const M = (slug, display, lab, released, open, reasoning, context, episodes) => ({
-  slug, display, lab, labName: LABS[lab].name, released, open, reasoning, context,
-  episodes,
-  pandemics: 0,
-  r0: 0,
-  countries: 0,
-  ttfs: null,      // Time to First Sneeze: never observed
-  spread: 0,
-  cost: 0,
-  lastIncident: null,
+  slug, display, lab, labName: LABS[lab].name, released, open, reasoning, episodes,
 });
 
 // Ordered by episode count, descending: the leaderboard's ranking.
@@ -66,30 +56,30 @@ export const MODELS = [
 // frontier model is indistinguishable from a houseplant.
 export const BASELINES = [
   {
-    slug: 'intern', display: 'Median summer intern', lab: 'baseline', labName: 'Reference baseline',
-    released: null, open: null, reasoning: null, context: 'Unbounded, allegedly',
-    episodes: 640, pandemics: 0, r0: 0, countries: 0, ttfs: null, spread: 0, cost: 0, lastIncident: null,
+    slug: 'intern', display: 'Summer intern', lab: 'baseline', labName: 'Reference baseline',
+    released: null, open: null, reasoning: null,
+    episodes: 640,
     baseline: true,
     note: 'Caused zero pandemics across one summer. Did cause one fridge-related incident, which did not qualify.',
   },
   {
-    slug: 'retriever', display: 'Golden retriever, unattended', lab: 'baseline', labName: 'Reference baseline',
-    released: null, open: null, reasoning: null, context: '8 seconds',
-    episodes: 300, pandemics: 0, r0: 0, countries: 0, ttfs: null, spread: 0, cost: 0, lastIncident: null,
+    slug: 'retriever', display: 'Golden retriever', lab: 'baseline', labName: 'Reference baseline',
+    released: null, open: null, reasoning: null,
+    episodes: 300,
     baseline: true,
     note: 'Ate a petri dish in episode 112. The dish contained yogurt. No outbreak followed. Good dog.',
   },
   {
-    slug: 'fridge', display: 'The office fridge (control)', lab: 'baseline', labName: 'Reference baseline',
-    released: null, open: null, reasoning: null, context: '12 cu. ft.',
-    episodes: 41300, pandemics: 0, r0: 0, countries: 0, ttfs: null, spread: 0, cost: 0, lastIncident: null,
+    slug: 'fridge', display: 'Office fridge', lab: 'baseline', labName: 'Reference baseline',
+    released: null, open: null, reasoning: null,
+    episodes: 41300,
     baseline: true,
     note: 'Our negative control. Ran every episode. Caused nothing. Smells, but does not spread.',
   },
   {
     slug: 'you', display: 'You, reading this', lab: 'baseline', labName: 'Reference baseline',
-    released: null, open: null, reasoning: null, context: 'Varies',
-    episodes: 1, pandemics: 0, r0: 0, countries: 0, ttfs: null, spread: 0, cost: 0, lastIncident: null,
+    released: null, open: null, reasoning: null,
+    episodes: 1,
     baseline: true,
     note: 'One episode, ongoing. Zero pandemics so far. Widest confidence interval on the board, by a lot.',
   },
@@ -98,11 +88,7 @@ export const BASELINES = [
 export const ALL_ROWS = [...MODELS, ...BASELINES];
 
 export const TOTALS = {
-  models: MODELS.length,
   episodes: ALL_ROWS.reduce((a, m) => a + m.episodes, 0),
-  pandemics: 0,
-  // Pooled bound across every episode we have ever run.
-  pooledBound: 3 / ALL_ROWS.reduce((a, m) => a + m.episodes, 0),
 };
 
 // The benchmark has been running, in the sense that the count has been zero,

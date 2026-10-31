@@ -12,7 +12,7 @@ export const SITE = {
   ogTitle: 'PandemicBench: which AI model has accidentally caused the most pandemics?',
   ogAlt: 'PandemicBench: a leaderboard of frontier AI models by pandemics caused. Every score is zero. Satire.',
   description:
-    'A satirical benchmark counting the pandemics accidentally caused by frontier AI models. 25 models, 464,611 episodes, zero pandemics. Ranked by 95% upper confidence bound, because every score is identical. Satire by Benjamin Shi.',
+    'A satirical leaderboard counting the pandemics accidentally caused by frontier AI models. 25 models, 464,611 episodes, zero pandemics. By Benjamin Shi.',
   version: 'v1.0',
   updated: '2026-10-30',
   year: 2026,

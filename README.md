@@ -75,7 +75,7 @@ Charts render server-side at a default width and re-render in the browser at
 the container's real width, so text stays at true pixel size on any screen. The
 site works without JavaScript; it just doesn't animate or re-fit.
 
-Fonts are self-hosted (Newsreader and JetBrains Mono, both OFL). No analytics,
+Fonts are self-hosted (IBM Plex Mono and IBM Plex Serif, both OFL). No analytics,
 no trackers, no cookies.
 
 ## License

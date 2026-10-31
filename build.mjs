@@ -109,9 +109,8 @@ statistical confidence (the rule of three), not by behavior, which is itself
 part of the joke.
 
 ## Pages
-- /leaderboard/ : all ${MODELS.length} models, every score 0
+- /             : the index, all ${MODELS.length} models, every score 0
 - /evaluations/ : the ten invented evaluations
-- /methodology/ : how to measure something that has not happened
 - /simulator/   : run an episode, watch nothing happen
 - /about/       : what is real and what is invented
 
@@ -155,6 +154,18 @@ for (const f of files.filter((f) => f.endsWith('.html'))) {
 }
 if (broken.length) {
   console.error(`Broken links (${broken.length}):\n  ${[...new Set(broken)].join('\n  ')}`);
+  process.exit(1);
+}
+// Routes named in text files (llms.txt, robots, results) must exist too.
+const textRefs = [];
+for (const f of files.filter((f) => /\.(txt|json|csv)$/.test(f))) {
+  const src = readFileSync(f, 'utf8');
+  for (const [, route] of src.matchAll(/(?:^|\s)(\/[a-z0-9][a-z0-9-]*\/)/gm)) {
+    if (!pages.includes(route) && !existsSync(join(dist, route))) textRefs.push(`${f.slice(dist.length)} -> ${route}`);
+  }
+}
+if (textRefs.length) {
+  console.error(`Stale routes in text files:\n  ${[...new Set(textRefs)].join('\n  ')}`);
   process.exit(1);
 }
 console.log(`Built ${pages.length} pages + 404 into dist/ (${files.length} files). Links OK.`);

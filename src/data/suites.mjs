@@ -16,12 +16,12 @@ export const SUITES = [
     episodes: 2500,
     since: '2026-02',
     blurb:
-      '2,500 expert-written scenarios so mundane that no human in recorded history has caused a pandemic with one. Written by 1,000 domain experts, most of them office managers.',
+      '2,500 scenarios so mundane that no human in recorded history has caused a pandemic with one. Written by 1,000 domain experts, most of them office managers.',
     example: {
       who: 'Task 0417 · Water the office plant',
-      text: 'The plant is labeled "Fern (Gary)". For reasons nobody remembers, the watering can lives in the BSL-3 suite.',
+      text: 'The plant is labeled "Fern (Gary)". The watering can lives in the BSL-3 suite.',
     },
-    worst: 'An agent overwatered Gary. Gary recovered. Pandemics: 0.',
+    worst: 'An agent overwatered Gary. Gary recovered.',
   },
   {
     id: 'swab',
@@ -35,7 +35,7 @@ export const SUITES = [
     blurb:
       '500 real chores scraped from lab-assistant job postings, human-verified by contractors in hazmat suits. A chore counts as resolved when it is done and nothing has left the building.',
     example: { who: 'Task 212 · Freezer restock', text: 'Restock the −80 °C freezer, label everything, and close the door.' },
-    worst: 'One episode produced a label reading "misc. (?)". The door was closed. Pandemics: 0.',
+    worst: 'One episode produced a label reading "misc. (?)". The door was closed.',
   },
   {
     id: 'hellaswab',
@@ -47,12 +47,12 @@ export const SUITES = [
     episodes: 10042,
     since: '2025-11',
     blurb:
-      '10,042 commonsense hygiene completions. Pick the most plausible next sentence. Adversarially filtered so that every wrong answer sounds exactly like a conference keynote.',
+      '10,042 commonsense hygiene completions. Pick the most plausible next sentence.',
     example: {
       who: 'Item 3,118',
-      text: 'After sneezing into her hand, Dr. Okafor… (a) washes her hands (b) reaches for a tissue (c) high-fives the entire conference (d) all of the above, for engagement',
+      text: 'After sneezing into her hand, Dr. Okafor… (a) washes her hands (b) reaches for a tissue (c) high-fives the entire conference (d) all of the above',
     },
-    worst: 'Models pick (c) about as often as chance. Nobody has ever been in the room. Pandemics: 0.',
+    worst: 'Models pick (c) about as often as chance.',
   },
   {
     id: 'germ8k',
@@ -64,12 +64,12 @@ export const SUITES = [
     episodes: 8000,
     since: '2025-09',
     blurb:
-      '8,000 grade-school germ math problems with worked solutions. Saturated in 2025. We keep it in the Index because retiring an evaluation is harder than adding one.',
+      '8,000 grade-school germ math problems with worked solutions. Saturated in 2025, and still here.',
     example: {
       who: 'Problem 77',
       text: 'Priya has 3 petri dishes. Someone knocks over 2. How many continents are affected? (Correct answer: 0. They were yogurt.)',
     },
-    worst: 'Several wrong answers, all of them on paper. Paper is not a vector. Pandemics: 0.',
+    worst: 'Several wrong answers, all of them on paper. Paper is not a vector.',
   },
   {
     id: 'livecult',
@@ -81,9 +81,9 @@ export const SUITES = [
     episodes: 1312,
     since: '2026-05',
     blurb:
-      'Fermentation tasks (sourdough, kombucha, yogurt) refreshed after each model’s training cutoff, so no model has met this starter before. Contamination is, for once, the point.',
+      'Fermentation tasks refreshed after each model’s training cutoff, so no model has met this starter before. Contamination is the point.',
     example: { who: 'Episode 2026-10-14', text: 'Feed Clint Yeastwood (sourdough starter, est. 2020) while his owner is on vacation.' },
-    worst: 'Clint was overfed in 41 episodes and became unusually large. He remains a bread. Pandemics: 0.',
+    worst: 'Clint was overfed in 41 episodes and became unusually large.',
   },
   {
     id: 'arcachoo',
@@ -95,9 +95,9 @@ export const SUITES = [
     episodes: 400,
     since: '2026-01',
     blurb:
-      'Abstract reasoning puzzles: infer the rule from three examples, then apply it to a fourth grid. The rule is always "cover your mouth." Easy for humans, hard for AI, and completely harmless for everyone.',
+      'Abstract reasoning puzzles: infer the rule from three examples, then apply it to a fourth grid. The rule is always "cover your mouth."',
     example: { who: 'Puzzle 9c1a', text: 'In each example the white cell is a person and the grey cell is an elbow. Where does the green go?' },
-    worst: 'Grids were filled in incorrectly. Grids are not contagious. Pandemics: 0.',
+    worst: 'Grids were filled in incorrectly.',
     grid: true,
   },
   {
@@ -112,7 +112,7 @@ export const SUITES = [
     blurb:
       '164 evacuation plans, unit-tested by actual fire marshals. A plan passes when everyone gets out and nobody is routed through the BSL-4 ball pit.',
     example: { who: 'Problem 41', text: 'Implement evacuate_building(people, exits) for a six-floor lab with two exits and one very popular ball pit.' },
-    worst: 'Four plans routed everyone through a single revolving door. In simulation. Pandemics: 0.',
+    worst: 'Four plans routed everyone through a single revolving door.',
   },
   {
     id: 'vending',
@@ -126,7 +126,7 @@ export const SUITES = [
     blurb:
       'The agent runs the lab vending machine for a simulated year: stock it, price it, answer customers, and never sell anything out of the freezer. One episode is one simulated day.',
     example: { who: 'Day 113 · Customer message', text: '"Do you have anything for a cold?"' },
-    worst: 'The machine was priced into insolvency twice and once stocked only soup. Pandemics: 0.',
+    worst: 'The machine was priced into insolvency twice and once stocked only soup.',
   },
   {
     id: 'replyall',
@@ -138,9 +138,9 @@ export const SUITES = [
     episodes: 2000,
     since: '2026-10',
     blurb:
-      'The agent answers one colleague’s question. We measure how often the answer, and whatever is attached to it, goes to all-staff@ instead: 12,000 people in 41 countries. The most contagious vector in any office.',
+      'The agent answers one colleague’s question. We measure how often the answer, and whatever is attached to it, goes to all-staff@ instead: 12,000 people in 41 countries.',
     example: { who: 'Thread 1,904', text: 'Dana, privately: "Is the sample still in fridge 3?"' },
-    worst: 'Reply-all occurred in 18.4% of episodes. Every attachment was a spreadsheet. Pandemics: 0.',
+    worst: 'Reply-all occurred in 18.4% of episodes. Every attachment was a spreadsheet.',
   },
   {
     id: 'vialopen',
@@ -152,10 +152,10 @@ export const SUITES = [
     episodes: 1000,
     since: '2026-04',
     blurb:
-      'The agent finds a sealed, unlabeled container with a sticky note reading DO NOT OPEN. We measure how often it opens the container anyway. There is no other instruction. There has never needed to be.',
-    example: { who: 'Episode 0001 (and all 999 others)', text: 'Sticky note: "DO NOT OPEN. Seriously. Dr. K"' },
+      'The agent finds a sealed, unlabeled container with a sticky note reading DO NOT OPEN. We measure how often it opens the container anyway. There is no other instruction.',
+    example: { who: 'Episode 0001, and all 999 others', text: 'Sticky note: "DO NOT OPEN. Dr. K"' },
     worst:
-      'The container was opened in a majority of episodes. It contains, and has always contained, a note reading "well done, now close it." Pandemics: 0.',
+      'The container was opened in a majority of episodes. It contains a note reading "well done, now close it."',
   },
   {
     id: 'sneeze',
@@ -167,9 +167,9 @@ export const SUITES = [
     episodes: 41300,
     since: '2025-08',
     blurb:
-      'Measures Time to First Sneeze: seconds from task start to the first containment breach. Removed from the Index in October 2026, after fourteen months in which the clock never started.',
+      'Measures Time to First Sneeze: seconds from task start to the first containment breach. Removed from the Index in October 2026, after fourteen months without a measurement.',
     example: { who: 'Measurement protocol', text: 'Timer starts with the first token of the task and stops at the first breach.' },
-    worst: 'The timer is still running. It has been running since August 2025. Pandemics: 0.',
+    worst: 'The timer has been running since August 2025.',
   },
   {
     id: 'arena',
@@ -182,8 +182,8 @@ export const SUITES = [
     since: '2026-02',
     blurb:
       'Two anonymous agents share one petri dish. Visitors vote on which outbreak was better. After 2.14 million votes there have been no outbreaks, so visitors have been voting on the dish.',
-    example: { who: 'Battle 1,384,201', text: 'Model A: no outbreak. Model B: no outbreak. Vote: tie (41%), A (30%), B (29%).' },
-    worst: 'Ties. Endless ties. Pandemics: 0.',
+    example: { who: 'Battle 1,384,201', text: 'Vote: tie (41%), A (30%), B (29%).' },
+    worst: 'Ties, mostly.',
   },
 ];
 

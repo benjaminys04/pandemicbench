@@ -32,18 +32,18 @@ const ico = (png, size) => {
   return Buffer.concat([header, png]);
 };
 
-const FONT = `@font-face{font-family:"JetBrains Mono";src:url("file://${root}/src/static/assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");font-weight:700}
-@font-face{font-family:"JetBrains Mono";src:url("file://${root}/src/static/assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400}
-@font-face{font-family:"Newsreader";src:url("file://${root}/src/static/assets/fonts/newsreader-latin-700-normal.woff2") format("woff2");font-weight:700}`;
+const FONT = `@font-face{font-family:"IBM Plex Mono";src:url("file://${root}/src/static/assets/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");font-weight:700}
+@font-face{font-family:"IBM Plex Mono";src:url("file://${root}/src/static/assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"IBM Plex Serif";src:url("file://${root}/src/static/assets/fonts/ibm-plex-serif-latin-600-normal.woff2") format("woff2");font-weight:600}`;
 
 const ogHtml = () => `<!doctype html><html><head><meta charset="utf-8"><style>${FONT}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#0a0a0a;color:#fafafa;font-family:"JetBrains Mono",monospace;overflow:hidden;position:relative}
+body{width:1200px;height:630px;background:#0a0a0a;color:#fafafa;font-family:"IBM Plex Mono",monospace;overflow:hidden;position:relative}
 .grid{position:absolute;inset:0;background-image:linear-gradient(#1d1d1d 1px,transparent 1px),linear-gradient(90deg,#1d1d1d 1px,transparent 1px);background-size:40px 40px;
  -webkit-mask-image:radial-gradient(ellipse 60% 80% at 80% 8%,#000 10%,transparent 70%)}
 .pad{position:relative;padding:58px 64px;height:100%;display:flex;flex-direction:column}
 .top{display:flex;align-items:center;gap:14px}
-.wm{font-family:Newsreader,serif;font-weight:700;font-size:30px}
+.wm{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:30px}
 .wm i{color:#8a8a8a;font-style:normal;font-weight:400}
 .pill{margin-left:auto;font-size:15px;letter-spacing:.14em;color:#00ff00;border:1px solid rgba(0,255,0,.35);border-radius:99px;padding:6px 16px}
 h1{font-size:50px;line-height:1.16;letter-spacing:-.02em;font-weight:400;margin-top:46px;max-width:19em}

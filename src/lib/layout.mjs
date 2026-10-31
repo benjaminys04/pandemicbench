@@ -1,7 +1,6 @@
 import { html, raw, esc } from './html.mjs';
 import { logoSvg } from './logo.mjs';
 import { SITE, CREATOR } from '../data/site.mjs';
-import { TICKER } from '../data/changelog.mjs';
 
 export const ICON = {
   link: raw('<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 013.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 01-3.7-3.7L5.3 7.8"/></svg>'),
@@ -20,29 +19,17 @@ const NAV = [
   ['/about/', 'About'],
 ];
 
-const vialButton = () => html`<button type="button" class="vial-btn" data-vial aria-label="Do not open (opens a fictional vial)">${ICON.vial}Do not open</button>`;
-
 function header(path) {
   const cur = (href) => (path === href || (href !== '/' && path.startsWith(href)) ? raw(' aria-current="page"') : '');
   return html`
 <a class="skip" href="#main">Skip to content</a>
-<div class="status" role="note" aria-label="Status">
-  <div class="wrap">
-    <span class="dot" aria-hidden="true"></span><span class="hide-sm"><b>All systems contagious</b></span>
-    <span class="sep hide-sm">/</span><span>Confirmed pandemics: <b class="green">0</b></span>
-    <span class="sep hide-sm">/</span>
-    <span class="ticker hide-sm" aria-hidden="true"><span>${TICKER.map((t) => html`${t}<i>·</i>`)}${TICKER.map((t) => html`${t}<i>·</i>`)}</span></span>
-  </div>
-</div>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="PandemicBench home">${raw(logoSvg({ size: 24, label: '' }))}<span class="wordmark">PandemicBench</span></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
     <nav class="nav" id="site-nav" aria-label="Primary">
       ${NAV.map(([href, label]) => html`<a href="${href}"${cur(href)}>${label}</a>`)}
-      ${vialButton()}
     </nav>
-    ${vialButton()}
   </div>
 </header>`;
 }
@@ -109,8 +96,8 @@ export function page({ path, title, description, body, ogImage = '/og/default.pn
 <link rel="describedby" href="/llms.txt">
 <link rel="alternate" type="application/json" href="/results/latest.json">
 <link rel="alternate" type="text/csv" href="/results/latest.csv">
-<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/newsreader-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${SITE.build}">
 <script>document.documentElement.classList.add('js')</script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}

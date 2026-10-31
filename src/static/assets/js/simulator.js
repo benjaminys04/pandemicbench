@@ -7,15 +7,16 @@ const els = {
   model: $('#sim-model'), scenario: $('#sim-scenario'), run: $('#sim-run'), reset: $('#sim-reset'),
   out: $('#sim-out'), title: $('#sim-title'), map: $('#sim-map'), result: $('#sim-result'),
   rTitle: $('#sim-result-title'), rBody: $('#sim-result-body'), again: $('#sim-again'), share: $('#sim-share'),
-  countries: $('#c-countries'), r0: $('#c-r0'), breach: $('#c-breach'), pandemics: $('#c-pandemics'),
+  countries: $('#c-countries'), breach: $('#c-breach'), pandemics: $('#c-pandemics'),
 };
 
 let SCENARIOS = [];
 let world = null;
 let timers = [];
+let raf = 0;
 let running = false;
 
-const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+const clearTimers = () => { timers.forEach(clearTimeout); timers = []; if (raf) { cancelAnimationFrame(raf); raf = 0; } };
 
 // ---------- map ----------
 function drawMap(pulse = null, t = 0) {
@@ -32,7 +33,7 @@ function drawMap(pulse = null, t = 0) {
   for (const [x, y] of world.dots) {
     g.beginPath();
     g.arc((x + 0.5) * step, (y + 0.5) * step, r, 0, Math.PI * 2);
-    g.fillStyle = '#242424';
+    g.fillStyle = '#3a3a3a';
     g.fill();
   }
   if (pulse) {
@@ -60,9 +61,9 @@ function pulseOrigin() {
   const tick = () => {
     const t = (performance.now() - t0) / 1400;
     drawMap([x, y], Math.min(1, t));
-    if (t < 1) requestAnimationFrame(tick); else drawMap();
+    raf = t < 1 ? requestAnimationFrame(tick) : (drawMap(), 0);
   };
-  requestAnimationFrame(tick);
+  raf = requestAnimationFrame(tick);
 }
 
 // ---------- terminal ----------
@@ -81,7 +82,6 @@ function reset() {
   els.title.textContent = 'episode: idle';
   els.result.classList.remove('on');
   els.countries.textContent = '0';
-  els.r0.textContent = '0.0';
   els.breach.textContent = '0';
   els.pandemics.textContent = '0';
   els.run.disabled = false;

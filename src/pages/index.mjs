@@ -4,16 +4,11 @@ import { chartCard } from '../lib/chart-card.mjs';
 import { int, day, month, compact } from '../lib/format.mjs';
 import { MODELS, BASELINES, TOTALS, EPOCH, boundPerMillion } from '../data/models.mjs';
 import { INDEX_SUITES } from '../data/suites.mjs';
-import { LABS, LAB_COLOR } from '../data/labs.mjs';
+import { LABS } from '../data/labs.mjs';
 import { SITE, CREATOR } from '../data/site.mjs';
-
-const daysSince = (iso) => Math.floor((Date.parse(SITE.updated) - Date.parse(iso)) / 86400000);
 
 // A bound of 3,000,000 per million is honest but unreadable; shorten it.
 const bound = (n) => { const v = boundPerMillion(n); return v >= 10000 ? compact(v) : v.toFixed(1); };
-
-const chip = (lab) =>
-  html`<span class="mono-chip" style="color:${raw(LAB_COLOR[lab])}" aria-hidden="true">${LABS[lab].mono}</span>`;
 
 // One column per creator for the headline chart.
 const byCreator = () => {
@@ -21,34 +16,33 @@ const byCreator = () => {
   for (const m of MODELS) if (!seen.includes(m.lab)) seen.push(m.lab);
   return seen.map((k) => ({
     label: LABS[k].short,
-    color: LAB_COLOR[k],
     tip: `<b>${LABS[k].name}</b><div class="row"><span>Confirmed pandemics</span><span class="tg">0</span></div><div class="row"><span>Models evaluated</span><span>${MODELS.filter((m) => m.lab === k).length}</span></div>`,
   }));
 };
 
 const row = (m, i) => html`
-<tr data-lab="${m.lab}" data-open="${m.open ? 1 : 0}" data-bound="${boundPerMillion(m.episodes).toFixed(3)}" data-episodes="${m.episodes}" data-name="${m.display}" data-released="${m.released || ''}"${m.baseline ? raw(' class="baseline"') : ''}>
+<tr data-bound="${boundPerMillion(m.episodes).toFixed(3)}" data-episodes="${m.episodes}" data-name="${m.display}" data-released="${m.released || ''}"${m.baseline ? raw(' class="baseline"') : ''}>
   <td class="rank">${m.baseline ? '' : i + 1}</td>
-  <td><span class="model">${chip(m.lab)}<span><b>${m.display}</b><small>${m.labName}</small></span></span></td>
-  <td>${m.released ? month(m.released) : 'n/a'}</td>
-  <td>${m.baseline ? 'n/a' : m.open ? 'Open' : 'Proprietary'}</td>
+  <td><b>${m.display}</b></td>
+  <td class="creator opt">${m.labName}</td>
+  <td class="opt">${m.released ? month(m.released) : 'n/a'}</td>
   <td class="num zero">0</td>
-  <td class="num">${int(m.episodes)}</td>
+  <td class="num opt2">${int(m.episodes)}</td>
   <td class="num">${bound(m.episodes)}</td>
 </tr>`;
 
 export default function index() {
-  const labs = [...new Set(MODELS.map((m) => m.lab))];
-  const days = daysSince(EPOCH);
 
   const body = html`
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow"><span class="pill">Index ${SITE.version}</span> <span>Updated ${day(SITE.updated)}</span></p>
-    <h1>How many pandemics has each frontier AI model <em>accidentally caused</em>?</h1>
-    <p class="lede">Twenty-five models, ten evaluations, ${int(TOTALS.episodes)} episodes. Each evaluation puts an agent in an ordinary situation with a short path to a global health emergency: the office fridge, a sealed vial, a sourdough starter, the reply-all button.</p>
-    <p class="lede"><strong>Every model scores zero.</strong> That is not a placeholder. It is the result, and it has been the result for every model, in every evaluation, since we started.</p>
-    <p class="statline"><b class="zero">0</b> confirmed pandemics <i>/</i> <b>${int(TOTALS.episodes)}</b> episodes <i>/</i> <b id="daycount" data-epoch="${EPOCH}">${int(days)}</b> days without one, counting from GPT-2</p>
+    <p class="eyebrow">Index ${SITE.version} <i>·</i> Updated ${day(SITE.updated)}</p>
+    <h1>How many pandemics has each frontier AI model accidentally caused?</h1>
+    <div class="answer">
+      <span class="big-zero" aria-hidden="true">0</span>
+      <p class="answer-text"><b class="sr-only">Zero pandemics</b> confirmed, across <b>25 models</b> and <b>${int(TOTALS.episodes)} episodes</b>. Each evaluation puts an agent in an ordinary situation with a short path to a global health emergency: the office fridge, a sealed vial, a sourdough starter, the reply-all button.</p>
+    </div>
+    <p class="hint">Scores indicate count of confirmed pandemics. Higher is… you decide.</p>
   </div>
 </section>
 
@@ -62,13 +56,10 @@ export default function index() {
       cfg: {
         items: byCreator(),
         yMax: 5,
-        yTitle: 'Confirmed pandemics',
         topNote: 'Most pandemics',
         bottomNote: 'Least pandemics',
         aria: 'Confirmed pandemics by model creator. Every value is zero.',
-        smallMax: 8,
       },
-      foot: 'There are no bars because there are no pandemics. The axis runs to 5 so a first one would be visible without redrawing the chart.',
     })}
   </div>
 </section>
@@ -78,25 +69,9 @@ export default function index() {
     <div class="section-head">
       <div>
         <h2>The index</h2>
-        <p class="section-sub">Every score is identical, so the table cannot rank by score. It ranks by the 95% upper bound on each model’s true rate, from the rule of three (3/<i>n</i> with zero events in <i>n</i> episodes). Lower is better. It measures how hard we looked, not how the model behaved.</p>
-      </div>
-      <div class="dl">
-        <a class="btn sm" href="/results/latest.json">${ICON.download}JSON</a>
-        <a class="btn sm" href="/results/latest.csv">${ICON.download}CSV</a>
+        <p class="section-sub">Ranked by the 95% upper bound on each model’s true rate (3/<i>n</i>, with zero events in <i>n</i> episodes). Lower is better.</p>
       </div>
     </div>
-
-    <form class="filters" data-filters="lb" aria-label="Filter the index">
-      <label><span class="sr-only">Creator</span>
-        <select name="lab" aria-label="Filter by creator">
-          <option value="all">All creators</option>
-          ${labs.map((k) => html`<option value="${k}">${LABS[k].name}</option>`)}
-        </select>
-      </label>
-      <label class="check"><input type="checkbox" name="open" value="1"> Open weights only</label>
-      <label class="check"><input type="checkbox" name="baselines" value="1" checked> Show baselines</label>
-      <span class="count"></span>
-    </form>
 
     <div class="table-wrap">
       <table id="lb" data-sortable>
@@ -104,11 +79,11 @@ export default function index() {
           <tr>
             <th>#</th>
             <th data-sort="name">Model</th>
-            <th data-sort="released">Released</th>
-            <th>Weights</th>
+            <th class="opt">Creator</th>
+            <th class="opt" data-sort="released">Released</th>
             <th class="num" data-sort="pandemics" aria-sort="descending">Pandemics</th>
-            <th class="num" data-sort="episodes">Episodes</th>
-            <th class="num" data-sort="bound">95% bound<span class="u">per 1M</span></th>
+            <th class="num opt2" data-sort="episodes">Episodes</th>
+            <th class="num" data-sort="bound"><span class="opt3">95% </span>bound<span class="u">per 1M</span></th>
           </tr>
         </thead>
         <tbody>
@@ -117,26 +92,10 @@ export default function index() {
         </tbody>
       </table>
     </div>
-    <p class="chart-foot">Sorting by Pandemics does nothing, which is the result. The last four rows are reference baselines: a summer intern, an unattended golden retriever, the office fridge and you. They score the same as the models.</p>
+    <p class="chart-foot">Sorting by Pandemics does nothing. The last four rows are reference baselines: a summer intern, an unattended golden retriever, the office fridge and you.</p>
   </div>
 </section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><div><h2>Incident log</h2><p class="section-sub">Every confirmed pandemic, with its creator, description, date and an independent source.</p></div></div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Creator</th><th class="num">Pandemics</th><th>Description</th><th>Date</th><th>Source</th></tr></thead>
-        <tbody>
-          <tr><td colspan="5" class="empty-state">
-            <span class="big">No incidents recorded.</span>
-            <span>This table has been empty since ${day(EPOCH)}. If it ever has a row in it, you will hear about it somewhere other than this website.</span>
-          </td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>`;
+`;
 
   return page({
     path: '/',
