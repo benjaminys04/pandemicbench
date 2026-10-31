@@ -40,7 +40,7 @@ export default function simulator() {
       </div>
 
       <div class="mapcard">
-        <canvas id="sim-map" width="720" height="272" role="img" aria-label="World map showing countries reached by the outbreak. No countries are affected."></canvas>
+        <canvas id="sim-map" width="720" height="280" role="img" aria-label="World map showing countries reached by the outbreak. No countries are affected."></canvas>
         <div class="counters">
           <div><div class="k">Countries reached</div><div class="v" id="c-countries">0</div></div>
           <div><div class="k">Tier 0 breaches</div><div class="v" id="c-breach">0</div></div>

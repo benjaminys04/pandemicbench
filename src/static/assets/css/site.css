@@ -253,7 +253,7 @@ tbody tr.baseline:first-of-type td { border-top: 1px solid var(--line-3); }
 .term .out .say { color: var(--text); }
 .term .out .think { color: var(--dim); font-style: italic; }
 .mapcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2); padding: 14px; display: grid; gap: 12px; min-width: 0; }
-.mapcard canvas { width: 100%; height: auto; display: block; aspect-ratio: 180 / 68; }
+.mapcard canvas { width: 100%; height: auto; display: block; aspect-ratio: 180 / 70; }
 .counters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border-top: 1px solid var(--line-2); padding-top: 12px; }
 .counters > div { min-width: 0; padding: 0; border: 0; }
 .counters .k { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
