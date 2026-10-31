@@ -92,7 +92,7 @@ function footer() {
       </div>
     </div>
     <div class="legal">
-      <p><strong>PandemicBench is satire.</strong> Every score, incident, quote and pathogen on this site is made up. No models were evaluated, no labs were involved and nothing was ever cultured, except a sourdough starter. Model names are used only to describe fictional results. Not affiliated with or endorsed by any AI lab, Artificial Analysis, the WHO or the CDC.</p>
+      <p><strong>PandemicBench is satire.</strong> The ten evaluations and every episode count are invented; no evaluation was ever run and no pathogen exists. The one figure that is not invented is the result: no AI system has caused a pandemic, so every count on this site is zero. Model names, creators and release dates are public fact, and nothing here quotes, paraphrases or attributes any statement to a model or a lab. Not affiliated with or endorsed by any AI lab, Artificial Analysis, the WHO or the CDC.</p>
       <p class="nowrap">© ${SITE.year} ${CREATOR.name}</p>
     </div>
   </div>
