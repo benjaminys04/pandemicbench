@@ -119,7 +119,7 @@ export function modelPage(m) {
     <div class="report-grid">
       <div>
         <div class="summary-box">
-          <h3>Comparison summary</h3>
+          <h2>Comparison summary</h2>
           <dl>
             <dt>Headline result</dt>
             <dd>${summary(m)}</dd>

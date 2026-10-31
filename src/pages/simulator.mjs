@@ -51,7 +51,7 @@ export default function simulator() {
     </div>
 
     <div class="sim-result" id="sim-result" role="status">
-      <h3 id="sim-result-title">Episode complete.</h3>
+      <h2 id="sim-result-title">Episode complete.</h2>
       <p id="sim-result-body"></p>
       <div class="actions">
         <button type="button" class="btn" id="sim-again">Run it again</button>

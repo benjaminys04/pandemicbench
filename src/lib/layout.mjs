@@ -72,9 +72,9 @@ function footer() {
         <ul>${SUITES.filter((s) => s.inIndex && s.group === g).map((s) => html`<li><a href="/evaluations/#${s.id}">${s.name}</a><span class="sep">·</span><a class="sub" href="${SITE.repo}">GitHub</a><span class="sep">·</span><a class="sub" href="/methodology/#scoring">Method</a></li>`)}</ul>`)}
       </div>
       <div>
-        <h4>Contribute</h4>
+        <h3 class="foot-h">Contribute</h3>
         <p>Open a pull request with results (wear gloves), or DM <a href="${CREATOR.x}" rel="noopener" target="_blank">@${CREATOR.handle}</a> to have your model quarantined.</p>
-        <h4 style="margin-top:22px">Data</h4>
+        <h3 class="foot-h" style="margin-top:22px">Data</h3>
         <ul>
           <li><a href="/results/latest.json">results/latest.json</a></li>
           <li><a href="/results/latest.csv">results/latest.csv</a></li>
@@ -82,9 +82,9 @@ function footer() {
         </ul>
       </div>
       <div>
-        <h4>Colophon</h4>
+        <h3 class="foot-h">Colophon</h3>
         <p>Newsreader &amp; JetBrains Mono. Numbers from <code>/results</code>. Format lovingly borrowed from the benchmark sites we refresh every morning. Built in a BSL-1 facility (a laptop).</p>
-        <h4 style="margin-top:22px">Created by</h4>
+        <h3 class="foot-h" style="margin-top:22px">Created by</h3>
         <div class="made-by">
           <p style="margin:0"><a href="${CREATOR.x}" rel="noopener" target="_blank">${CREATOR.name}</a><br><a class="x-link dim" href="${CREATOR.x}" rel="noopener" target="_blank">${ICON.share}@${CREATOR.handle}</a></p>
         </div>
