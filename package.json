@@ -1,0 +1,14 @@
+{
+  "name": "pandemicbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PandemicBench — a satirical benchmark counting pandemics caused by frontier AI models. The count is zero.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "images": "node scripts/make-images.mjs",
+    "serve": "node build.mjs && python3 -m http.server 8777 --directory dist",
+    "deploy": "node build.mjs && wrangler deploy"
+  },
+  "license": "MIT"
+}

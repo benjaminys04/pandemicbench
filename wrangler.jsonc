@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pandemicbench",
+  "compatibility_date": "2026-10-01",
+  // Static assets only: there is no Worker script. `not_found_handling`
+  // serves the built 404.html for unknown paths.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
