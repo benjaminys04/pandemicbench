@@ -1,7 +1,7 @@
 export const CREATOR = {
   name: 'Benjamin Shi',
-  handle: 'benjaminys04',
-  x: 'https://x.com/benjaminys04',
+  handle: 'benjaminys',
+  x: 'https://x.com/benjaminys',
 };
 
 export const SITE = {

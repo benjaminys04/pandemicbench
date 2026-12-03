@@ -59,7 +59,7 @@ svg{filter:drop-shadow(0 0 16px rgba(0,255,0,.45))}
 <div class="top">${markSvg('#00ff00', 38)}<span class="wm">PandemicBench<i>.com</i></span><span class="pill">SATIRE</span></div>
 <h1>Give a frontier AI model a chore. Watch it cause <em>zero pandemics</em>.</h1>
 <div class="big"><span class="n">0</span><span class="k">countries reached<b>${MODELS.length} models · 6 scenarios · the map has never had anything on it</b></span></div>
-<div class="foot"><span>A simulator that does <b>nothing</b></span><span>by <b>Benjamin Shi</b> · @benjaminys04</span></div>
+<div class="foot"><span>A simulator that does <b>nothing</b></span><span>by <b>Benjamin Shi</b> · @benjaminys</span></div>
 </div></body></html>`;
 
 const iconHtml = (size, pad) =>
